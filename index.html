@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa con API de Google</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Visor de Mapas</h1>
+<p>Interfaz profesional con CSS externo</p>
+</header>
+
+<div id="map"></div>
+
+<!-- BOTON NUEVO -->
+<button id="btnUbicacion">📍 Mi ubicación actual</button>
+
+<div class="card">
+<h3>Coordenadas Actuales</h3>
+<p id="coords">Cargando ubicación...</p>
+</div>
+
+</div>
+
+<script>
+
+let map;
+let marker;
+
+function initMap() {
+
+const ubicacion = { lat: 19.4326, lng: -99.1332 };
+
+map = new google.maps.Map(document.getElementById("map"), {
+zoom: 14,
+center: ubicacion,
+zoomControl: true
+});
+
+marker = new google.maps.Marker({
+position: ubicacion,
+map: map,
+title: "Marcador Principal"
+});
+
+document.getElementById("coords").innerText =
+`Lat: ${ubicacion.lat}, Lng: ${ubicacion.lng}`;
+
+}
+
+/* BOTON MI UBICACION */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+document.getElementById("btnUbicacion").addEventListener("click", () => {
+
+if (navigator.geolocation) {
+
+navigator.geolocation.getCurrentPosition((position) => {
+
+const lat = position.coords.latitude;
+const lng = position.coords.longitude;
+
+const ubicacionUsuario = { lat, lng };
+
+map.setCenter(ubicacionUsuario);
+map.setZoom(16);
+
+marker.setPosition(ubicacionUsuario);
+
+document.getElementById("coords").innerText =
+`Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+
+});
+
+}
+
+});
+
+});
+
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVUCIlHE-ZaaaTu6KgeUS5Bv1zYtP3ny8&callback=initMap" async defer></script>
+
+</body>
+</html>
